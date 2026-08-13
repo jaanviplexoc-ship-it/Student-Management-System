@@ -1,3 +1,5 @@
+//StudentForm.jsx
+
 import { useState } from "react";
 
 function StudentForm({onAddStudent}){
@@ -25,46 +27,52 @@ function StudentForm({onAddStudent}){
     }
 
     return(
-        <>
-        <form onSubmit={handleSubmit}>
+        
+        <form className="student-form" onSubmit={handleSubmit}>
+            <div className="input-group">
             <label>Student Name : </label> 
             <input 
             type="text" 
             placeholder="Enter Name" 
             value={name} 
             onChange={(e) => setName(e.target.value)} />
-            <br /><br />
+            </div>
 
+            <div className="input-group">
             <label>Student Course : </label> 
             <input 
             type="text"
             placeholder="Enter Course"
             value={course}
             onChange={(e) => setCourse(e.target.value)} />
-            <br /><br />
+            </div>
 
+            <div className="input-group">
             <label>Student RollNo. : </label> 
             <input 
             type="text"
             placeholder="Enter Roll number"
             value={rollno}
             onChange={(e) => setRollno(e.target.value)} />
-            <br /><br />
+            </div>
 
+            <div className="input-group">
             <label>Student Age : </label> 
             <input 
             type="text"
             placeholder="Enter Age"
             value={age}
             onChange={(e) => setAge(e.target.value)} />
-            <br /><br />
+            </div>
 
-            <button type="submit">
-                Add Student
+            <button 
+            className="add-btn"
+            type="submit">
+                 + Add Student
             </button>
         </form>
-        </>
-    )
-};
+        
+    );
+}
 
 export default StudentForm;
