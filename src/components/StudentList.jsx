@@ -3,46 +3,52 @@
 import { useState } from "react";
 import Student from "./Student";
 
-function StudentList({students,onRemoveStudent,onEditStudent}){
+function StudentList({ students, onEditStudent, onDeleteStudent }) {
 
-    return(
+    return (
+        <div className="student-list">
 
-        
-        <section className="student-list-section">
-            <div className="list-header">
-                <div>
-                    <p className="subtitle">RECORDS</p>
-                    <h2>Student List</h2>
-                </div>
-                <span className="student-count">
-                    {students.length} Students
-                </span>
-            </div>
+            <h2>Student List</h2>
 
-            {students.length === 0 ? (
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Roll No</th>
+                        <th>Age</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-                <div className="empty-state">
-                    <div className="empty-icon">📋</div>
+                <tbody>
+                    {students.map((student) => (
+                        <tr key={student.id}>
+                            <td>{student.id}</td>
+                            <td>{student.name}</td>
+                            <td>{student.course}</td>
+                            <td>{student.rollno}</td>
+                            <td>{student.age}</td>
 
-                    <h3>No Students Added</h3>
+                            <td>
+                                <button onClick={() => onEditStudent(student)}>
+                                    Edit
+                                </button>
 
-                    <p>
-                        Add your first student using the form above.
-                    </p>
-                </div>
-            ) : (
-                <div className="student-grid">         
-                    {students.map((student,index) => (
-                        <Student 
-                        key={index}
-                        student={student}
-                        onRemoveStudent={onRemoveStudent}
-                        onEditStudent={onEditStudent} />
+                                <button onClick={() => onDeleteStudent(student.id)}>
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
                     ))}
-                </div>
-            )}
-        </section>
+                </tbody>
+
+            </table>
+
+        </div>
     );
-};
+}
 
 export default StudentList;
+
