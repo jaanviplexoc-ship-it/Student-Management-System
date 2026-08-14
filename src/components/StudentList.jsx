@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Student from "./Student";
 
-function StudentList({students}){
+function StudentList({students,onRemoveStudent,onEditStudent}){
 
     return(
 
@@ -33,8 +33,11 @@ function StudentList({students}){
             ) : (
                 <div className="student-grid">         
                     {students.map((student,index) => (
-                        <Student key={index}
-                        student={student} />
+                        <Student 
+                        key={index}
+                        student={student}
+                        onRemoveStudent={onRemoveStudent}
+                        onEditStudent={onEditStudent} />
                     ))}
                 </div>
             )}

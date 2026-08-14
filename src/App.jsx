@@ -10,6 +10,7 @@ function App() {
   const [students,setStudents] = useState([]);
   const [showList,setShowList] = useState(false);
   const [totalStudents,setTotalStudents] = useState(0);
+  const [selectedStudent,setSelectedStudent] = useState(null);
 
   useEffect(()=>{
     setTotalStudents(students.length);
@@ -21,7 +22,29 @@ function App() {
 
   function handleView(){
     setShowList(true);
-    
+  }
+
+  function removeStudent(rollno){
+    setStudents(students.filter((student) => student.rollno !== rollno)
+    );
+  }
+
+  //edit button click action
+
+  function editStudent(student){
+    setSelectedStudent(student);
+  }
+
+  function updateStudent(updatedStudent){
+    setStudents(
+      students.map((student) => {
+        if(student.rollno === updatedStudent.rollno){
+          return updatedStudent;
+        }
+        return student;
+      })
+    )
+    setSelectedStudent(null);
   }
 
   return (
@@ -41,17 +64,22 @@ function App() {
               <span>Total Students</span>
               <strong>{totalStudents}</strong>
             </div>
-            </header>
+        </header>
 
             <section className="form-section">
               <div className="section-heading">
                 <div>
-                  <h2>Add New Student</h2>
-                  <p>Enter Student details below</p>
+                  <h2>{selectedStudent ? "Edit Student" : 
+                    "Add New Student"}</h2>
+                  <p>{selectedStudent ? "Upadate Student details below":
+                    "Enter Student details below"}</p>
                 </div>
               </div>
 
-              <StudentForm onAddStudent={addStudent} />
+              <StudentForm 
+              onAddStudent={addStudent}
+              selectedStudent={selectedStudent}
+              onUpdateStudent={updateStudent} />
 
             </section>
 
@@ -63,12 +91,16 @@ function App() {
               </button>
             </div>
             {showList && (
-              <StudentList students={students} />
+              <StudentList 
+              students={students} 
+              onRemoveStudent={removeStudent}
+              onEditStudent={editStudent}
+              />
             )}
 
             </div>
 
-          </div>
+      </div>
   );
 }
 

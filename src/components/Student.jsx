@@ -1,6 +1,6 @@
 //Student.jsx
 
-function Student({student}) {
+function Student({student, onRemoveStudent,onEditStudent}) {
 
     return(
         <div className="student-card">
@@ -27,6 +27,19 @@ function Student({student}) {
                 </div>
 
             </div>
+
+            <button 
+            className="edit-btn"
+            onClick={() => onEditStudent(student)}>
+                Edit Student
+            </button>
+
+            <button 
+            className="remove-btn"
+            onClick={()=>onRemoveStudent(student.rollno)} 
+            >
+                Remove Student
+            </button>
         </div>
     );
 }

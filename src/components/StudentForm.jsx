@@ -1,12 +1,21 @@
 //StudentForm.jsx
 
-import { useState } from "react";
+import { useState,useEffect } from "react";
 
-function StudentForm({onAddStudent}){
+function StudentForm({onAddStudent,selectedStudent,onUpdateStudent}){
     const [name,setName] = useState("");
     const [course,setCourse] = useState("");
     const [rollno,setRollno] = useState("");
     const [age,setAge] = useState("");
+
+    useEffect(()=>{
+        if(selectedStudent){
+            setName(selectedStudent.name);
+            setCourse(selectedStudent.course);
+            setRollno(selectedStudent.rollno);
+            setAge(selectedStudent.age);
+        }
+    },[selectedStudent]);
 
     function handleSubmit(e){
         e.preventDefault();
@@ -18,14 +27,20 @@ function StudentForm({onAddStudent}){
             age : age
         };
 
-        onAddStudent(newStudent);
+        if(selectedStudent){
+            onUpdateStudent(newStudent);
+        }
 
-        setName("");
-        setCourse("");
-        setRollno("");
-        setAge("");
+        else{
+
+            onAddStudent(newStudent);
+
+            setName("");
+            setCourse("");
+            setRollno("");
+            setAge("");
+        }
     }
-
     return(
         
         <form className="student-form" onSubmit={handleSubmit}>
@@ -66,9 +81,9 @@ function StudentForm({onAddStudent}){
             </div>
 
             <button 
-            className="add-btn"
-            type="submit">
-                 + Add Student
+                className="add-btn"
+                type="submit">
+                    {selectedStudent ? "Update Student" : "+ Add Student"}
             </button>
         </form>
         
